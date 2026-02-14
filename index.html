@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine For Mình ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { height: 100vh; overflow: hidden; display: flex; justify-content: center; align-items: center; background: #ff4e8a; font-family: 'Inter', sans-serif; }
+
+        /* NỀN */
+        #bg-active { position: fixed; inset: 0; background: linear-gradient(135deg, #ff4e8a, #c2185b); z-index: 1; }
+
+        /* ===== HỆ THỐNG OVERLAYS ĐỘC LẬP ===== */
+        .overlay-layer { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
+        
+        /* Intro 1: Slice chéo */
+        .slice-diag { position: fixed; width: 150%; height: 150%; background: #961046; transition: 0.8s cubic-bezier(0.8, 0, 0.2, 1); z-index: 10000; }
+        #sd-1 { top: -150%; left: -150%; transform: rotate(45deg); }
+        #sd-2 { bottom: -150%; right: -150%; transform: rotate(45deg); }
+
+        /* Intro 2: Cột dọc */
+        .pillar-v { position: fixed; width: 20%; height: 100%; background: #c2185b; z-index: 10000; transition: 0.7s cubic-bezier(0.8, 0, 0.2, 1); }
+
+        /* Intro 3: Box bung tỏa */
+        #zoom-box { position: fixed; top: 50%; left: 50%; width: 0; height: 0; background: #e91e63; z-index: 10000; transform: translate(-50%, -50%); transition: 0.7s ease-in; }
+
+        /* Intro 4: Rèm kéo ngang */
+        #side-curtain { position: fixed; top: 0; left: -100%; width: 100%; height: 100%; background: #ff8fa3; z-index: 10000; transition: 0.7s cubic-bezier(0.8, 0, 0.2, 1); }
+
+        /* CONTAINER NỘI DUNG */
+        #container {
+            display: none; width: 90%; max-width: 420px; min-height: 500px;
+            background: white; border-radius: 40px; padding: 50px 30px;
+            text-align: center; position: relative; z-index: 100;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 30px; color: #c2185b; margin-bottom: 20px; }
+        p { font-size: 16px; color: #333; line-height: 1.8; text-align: justify; white-space: pre-line; }
+        button {
+            position: absolute; bottom: 35px; left: 50%; transform: translateX(-50%);
+            padding: 16px 50px; border: none; border-radius: 50px;
+            background: #e91e63; color: white; font-weight: 600; cursor: pointer;
+        }
+
+        /* VORTEX KẾT */
+        .burst-item { position: fixed; z-index: 10001; pointer-events: none; animation: burstOut var(--d) forwards; }
+        @keyframes burstOut { 0% { transform: translate(-50%, -50%) scale(0); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(var(--s)); opacity: 0; } }
+
+        #screen-outro {
+            display: none; position: fixed; inset: 0; z-index: 9000;
+            background: radial-gradient(circle, #ff6f91, #c2185b);
+            flex-direction: column; justify-content: center; align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-active"></div>
+
+    <div id="sd-1" class="slice-diag"></div>
+    <div id="sd-2" class="slice-diag"></div>
+
+    <div id="pillars">
+        <div class="pillar-v" style="left:0; top:-100%"></div>
+        <div class="pillar-v" style="left:20%; bottom:-100%"></div>
+        <div class="pillar-v" style="left:40%; top:-100%"></div>
+        <div class="pillar-v" style="left:60%; bottom:-100%"></div>
+        <div class="pillar-v" style="left:80%; top:-100%"></div>
+    </div>
+
+    <div id="zoom-box"></div>
+
+    <div id="side-curtain"></div>
+
+    <div id="screen-intro" style="text-align: center; z-index: 500;">
+        <div style="font-size: 120px; cursor: pointer;" onclick="goNext()">🎁</div>
+        <p style="color: white; margin-top: 20px; letter-spacing: 2px;">CHẠM ĐỂ MỞ QUÀ</p>
+    </div>
+
+    <div id="container">
+        <div id="inner">
+            <h1 id="title">Hello Mình ❤️</h1>
+            <p id="text">Hôm nay là một ngày rất đặc biệt, và Tớ muốn dành nó cho người đặc biệt nhất.</p>
+        </div>
+        <button onclick="goNext()">Tiếp tục</button>
+    </div>
+
+    <div id="screen-outro">
+        <h2 style="font-family: 'Dancing Script', cursive; font-size: 55px; color: white;">Forever Together ❤️</h2>
+        <p style="color:white; letter-spacing: 5px; margin-top: 20px;">HAPPY VALENTINE'S DAY 💝</p>
+    </div>
+
+    <script>
+        const slides = [
+            { t: "Mìn biết hôm nay là ngày gì mà phải khum😋", p: "Đúng vậy hôm nay là Ngày lễ tình nhân, là ngày mà người ta vẫn hay nói valentine. Đây là ngày để các cặp đôi trao tặng nhau quà tặng, hoa hồng, và socola để bày tỏ tình cảm và sự chung thủy." },
+            { t: "Tớ cũng muốn nói ít điều đó là", p: "Những thời gian vừa qua tớ muốn nói rất nhiều lời với Mình nhưng hôm nay tớ chỉ nói gói gọn hoii\nthời gian vừa qua Mình đã cho Tớ rất nhiều cảm xúc nhưng vui nhất đó là Mình đã ở lại và yêu thương Tớ \ntừng giây từng phút tớ luôn trân trọng thời gian Mình ở bên Tớ😊." },
+            { t: "Vậy nên Valentine này 🌹", p: "Tớ không mong gì cao sang cả chỉ mong Mình sẽ luôn ở bên cạnh Tớ để động viên cũng như giúp đỡ Tớ hoàn thiện bản thân hơn🩵." },
+            { t: "Và cuối cùng... 💖", p: "Chúc chúng ta sẽ còn nhiều Valentine bên nhau nữa. Cảm ơn Mình vì Tất cả\n\nHAPPY VALENTINE DAY💝." }
+        ];
+
+        let step = 0;
+
+        function goNext() {
+            if (step === 0) {
+                // INTRO QUÀ -> 1: Slice chéo
+                const s1 = document.getElementById("sd-1");
+                const s2 = document.getElementById("sd-2");
+                s1.style.top = "-25%"; s1.style.left = "-25%";
+                s2.style.bottom = "-25%"; s2.style.right = "-25%";
+                setTimeout(() => {
+                    document.getElementById("screen-intro").style.display = "none";
+                    document.getElementById("container").style.display = "block";
+                    s1.style.top = "-150%"; s1.style.left = "-150%";
+                    s2.style.bottom = "-150%"; s2.style.right = "-150%";
+                }, 800);
+            } 
+            else if (step === 1) {
+                // INTRO 1 -> 2: Cột dọc Pillars
+                const pils = document.querySelectorAll(".pillar-v");
+                pils.forEach((p, i) => { if(i%2===0) p.style.top="0"; else p.style.bottom="0"; });
+                setTimeout(() => {
+                    updateUI();
+                    pils.forEach((p, i) => { if(i%2===0) p.style.top="100%"; else p.style.bottom="100%"; });
+                    setTimeout(() => { pils.forEach(p => {p.style.transition="none"; p.style.top="-100%"; p.style.bottom="-100%"; setTimeout(()=>p.style.transition="0.7s cubic-bezier(0.8,0,0.2,1)",50)})}, 700);
+                }, 800);
+            }
+            else if (step === 2) {
+                // INTRO 2 -> 3: Bung tỏa Box (Không phải hình tròn)
+                const box = document.getElementById("zoom-box");
+                box.style.width = "150vw"; box.style.height = "150vh";
+                setTimeout(() => {
+                    updateUI();
+                    box.style.opacity = "0";
+                    setTimeout(() => { box.style.width="0"; box.style.height="0"; box.style.opacity="1"; }, 800);
+                }, 800);
+            }
+            else if (step === 3) {
+                // INTRO 3 -> 4: Rèm kéo ngang toàn diện
+                const curtain = document.getElementById("side-curtain");
+                curtain.style.left = "0";
+                setTimeout(() => {
+                    updateUI();
+                    curtain.style.left = "100%";
+                }, 800);
+            }
+            else {
+                // KẾT THÚC: VORTEX & NỔ 120 TIM
+                const container = document.getElementById("container");
+                container.style.transition = "1.2s cubic-bezier(0.8, 0, 0.2, 1)";
+                container.style.transform = "scale(0) rotate(1080deg)";
+                container.style.opacity = "0";
+                for(let i=0; i<120; i++) createBurst(50, 50);
+                setTimeout(() => {
+                    container.style.display = "none";
+                    document.getElementById("screen-outro").style.display = "flex";
+                    startFinalHearts();
+                }, 1100);
+            }
+            step++;
+        }
+
+        function updateUI() {
+            const s = slides[step-1];
+            document.getElementById("title").innerText = s.t;
+            document.getElementById("text").innerText = s.p;
+            if (step === slides.length) document.querySelector("button").innerText = "Gửi lời yêu thương ❤️";
+        }
+
+        function createBurst(x, y) {
+            const b = document.createElement("div");
+            b.className = "burst-item";
+            b.innerHTML = ["❤️", "💖", "💝", "✨"][Math.floor(Math.random()*4)];
+            b.style.left = x + "%"; b.style.top = y + "%";
+            b.style.fontSize = "30px";
+            b.style.setProperty("--tx", (Math.random() * 1600 - 800) + "px");
+            b.style.setProperty("--ty", (Math.random() * 1600 - 800) + "px");
+            b.style.setProperty("--d", (Math.random() * 1.2 + 0.8) + "s");
+            b.style.setProperty("--s", Math.random() * 3 + 1);
+            document.body.appendChild(b);
+            setTimeout(() => b.remove(), 2000);
+        }
+
+        function startFinalHearts() {
+            setInterval(() => {
+                const h = document.createElement("div");
+                h.innerHTML = "❤️"; h.style.position = "fixed";
+                h.style.left = Math.random() * 100 + "vw"; h.style.bottom = "-50px";
+                h.style.animation = "flyUp 5s linear forwards";
+                document.getElementById("screen-outro").appendChild(h);
+                setTimeout(() => h.remove(), 5000);
+            }, 300);
+        }
+    </script>
+    <style>
+        @keyframes flyUp { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+    </style>
+</body>
+</html>
